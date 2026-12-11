@@ -210,9 +210,10 @@ export default function App() {
 
   // Delete Video
   const handleDeleteVideo = async (videoId: string) => {
-    if (!confirm('Видалити цей запис з локальної бази даних?')) return;
     await deleteVideoFromDb(videoId);
     setVideos((prev) => prev.filter((v) => v.id !== videoId));
+    setStatusMessage({ type: 'success', text: 'Відео успішно видалено з бази даних.' });
+    setTimeout(() => setStatusMessage(null), 3000);
   };
 
   // Clear All Local DB
